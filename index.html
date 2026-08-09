@@ -1,0 +1,461 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>眼の成長曲線|高田眼科</title>
+<style>
+  :root{
+    --bg:#FBFAF8; --card:#FFFFFF; --ink:#22303B; --ink2:#5A6B78; --ink3:#8A99A5;
+    --line:#E4E1DB; --accent:#0E7C7B; --accent-soft:#E3F0EE; --accent-ink:#FFFFFF;
+    --od:#D2404F; --os:#2E63C8;
+    --od-soft:#FBE9EB; --os-soft:#E8EEFA;
+    --good:#1E7B4D; --good-soft:#E4F2E9;
+    --warn:#B4232F; --warn-soft:#FBE7E8; --caution:#A66A00;
+    --band:#8A99A5; --shadow:0 1px 3px rgba(30,40,50,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#151A21; --card:#1D242D; --ink:#E8ECEF; --ink2:#A6B2BC; --ink3:#71808C;
+      --line:#313B46; --accent:#4FB3A9; --accent-soft:#1E3230; --accent-ink:#10221F;
+      --od:#E25C6C; --os:#4C82E0;
+      --od-soft:#3A2328; --os-soft:#20304A;
+      --good:#5CC08A; --good-soft:#1E3226;
+      --warn:#F2707C; --warn-soft:#3D2226; --caution:#D9A24A;
+      --band:#71808C; --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#151A21; --card:#1D242D; --ink:#E8ECEF; --ink2:#A6B2BC; --ink3:#71808C;
+    --line:#313B46; --accent:#4FB3A9; --accent-soft:#1E3230; --accent-ink:#10221F;
+    --od:#E25C6C; --os:#4C82E0;
+    --od-soft:#3A2328; --os-soft:#20304A;
+    --good:#5CC08A; --good-soft:#1E3226;
+    --warn:#F2707C; --warn-soft:#3D2226; --caution:#D9A24A;
+    --band:#71808C; --shadow:none;
+  }
+  :root[data-theme="light"]{
+    --bg:#FBFAF8; --card:#FFFFFF; --ink:#22303B; --ink2:#5A6B78; --ink3:#8A99A5;
+    --line:#E4E1DB; --accent:#0E7C7B; --accent-soft:#E3F0EE; --accent-ink:#FFFFFF;
+    --od:#D2404F; --os:#2E63C8;
+    --od-soft:#FBE9EB; --os-soft:#E8EEFA;
+    --good:#1E7B4D; --good-soft:#E4F2E9;
+    --warn:#B4232F; --warn-soft:#FBE7E8; --caution:#A66A00;
+    --band:#8A99A5; --shadow:0 1px 3px rgba(30,40,50,.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:20px 16px 56px; display:flex; flex-direction:column; gap:16px;}
+  header h1{font-size:1.35rem; margin:0; font-weight:700; letter-spacing:.02em;}
+  header .sub{color:var(--ink2); font-size:.85rem; margin-top:2px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:var(--shadow);}
+  .card h2{font-size:.95rem; margin:0 0 10px; font-weight:700; color:var(--ink);}
+  .card h2 .step{display:inline-block; background:var(--accent-soft); color:var(--accent); border-radius:6px; padding:0 8px; margin-right:8px; font-size:.8rem;}
+  .row{display:flex; flex-wrap:wrap; gap:8px;}
+  button{font-family:inherit;}
+  .seg{display:flex; gap:8px;}
+  .seg button, .grades button{
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:10px; padding:10px 14px; font-size:1rem; cursor:pointer; min-width:64px;
+  }
+  .seg button[aria-pressed="true"], .grades button[aria-pressed="true"]{
+    border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:700;
+  }
+  .grades{display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+  @media (max-width:520px){ .grades{grid-template-columns:repeat(4,1fr);} }
+  .grades button{min-width:0; padding:10px 4px;}
+  .eyes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:560px){ .eyes{grid-template-columns:1fr;} }
+  .eye{border:1.5px solid var(--line); border-radius:10px; padding:12px;}
+  .eye.od{background:var(--od-soft); border-color:var(--od);}
+  .eye.os{background:var(--os-soft); border-color:var(--os);}
+  .eye .label{font-weight:700; font-size:.95rem; display:flex; align-items:center; gap:6px; margin-bottom:8px;}
+  .eye.od .label{color:var(--od);} .eye.os .label{color:var(--os);}
+  .swatch{width:12px; height:12px; border-radius:3px; display:inline-block;}
+  .picker{display:flex; align-items:baseline; gap:4px;}
+  .picker select{
+    font-family:inherit; font-size:1.5rem; font-weight:700; color:var(--ink);
+    background:var(--card); border:1.5px solid var(--line); border-radius:8px; padding:6px 8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .picker .unit{color:var(--ink2); font-size:.9rem; margin-left:4px;}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .primary{
+    background:var(--accent); color:var(--accent-ink); border:none; border-radius:10px;
+    padding:12px 22px; font-size:1.05rem; font-weight:700; cursor:pointer;
+  }
+  .primary:active{opacity:.85;}
+  .ghost{background:none; border:1.5px solid var(--line); color:var(--ink2); border-radius:10px; padding:10px 16px; font-size:.9rem; cursor:pointer;}
+  .ghost.armed{border-color:var(--warn); color:var(--warn); background:var(--warn-soft); font-weight:700;}
+  button:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.82rem; color:var(--ink2); margin-bottom:6px; align-items:center;}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .chartbox{overflow-x:auto;}
+  svg{display:block; width:100%; height:auto;}
+  .judge{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:560px){ .judge{grid-template-columns:1fr;} }
+  .jcard{border-radius:10px; padding:12px 14px; border:1.5px solid var(--line);}
+  .jcard .jhead{font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:6px;}
+  .jcard.od .jhead{color:var(--od);} .jcard.os .jhead{color:var(--os);}
+  .badge{display:inline-block; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.9rem; margin-top:6px;}
+  .badge.good{background:var(--good-soft); color:var(--good);}
+  .badge.warn{background:var(--warn-soft); color:var(--warn);}
+  .jcard .detail{font-size:.88rem; color:var(--ink2);}
+  .jcard .num{font-variant-numeric:tabular-nums;}
+  table{width:100%; border-collapse:collapse; font-size:.92rem;}
+  th,td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:center; font-variant-numeric:tabular-nums;}
+  th{color:var(--ink2); font-weight:600; font-size:.82rem;}
+  td .up{color:var(--warn); font-weight:700;}
+  td button{background:none; border:none; color:var(--ink3); cursor:pointer; font-size:.85rem; text-decoration:underline;}
+  .empty{color:var(--ink3); font-size:.9rem; text-align:center; padding:12px 0;}
+  .note{font-size:.78rem; color:var(--ink3); line-height:1.7;}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>眼の成長曲線</h1>
+    <div class="sub">高田眼科|眼の大きさ(眼軸長)をグラフ化し近視の進行をチェック</div>
+  </header>
+
+  <section class="card">
+    <h2><span class="step">1</span>性別をえらぶ</h2>
+    <div class="seg" id="sexSeg">
+      <button type="button" data-sex="M" aria-pressed="true">男の子</button>
+      <button type="button" data-sex="F" aria-pressed="false">女の子</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>学年をえらぶ</h2>
+    <div class="grades" id="gradeGrid"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>眼軸長を入力する(mm)</h2>
+    <div class="eyes">
+      <div class="eye od">
+        <div class="label"><span class="swatch" style="background:var(--od)"></span>右眼</div>
+        <div class="picker">
+          <select id="odInt" aria-label="右眼 整数部"></select>
+          <span style="font-size:1.5rem;font-weight:700">.</span>
+          <select id="odDec" aria-label="右眼 小数部"></select>
+          <span class="unit">mm</span>
+        </div>
+      </div>
+      <div class="eye os">
+        <div class="label"><span class="swatch" style="background:var(--os)"></span>左眼</div>
+        <div class="picker">
+          <select id="osInt" aria-label="左眼 整数部"></select>
+          <span style="font-size:1.5rem;font-weight:700">.</span>
+          <select id="osDec" aria-label="左眼 小数部"></select>
+          <span class="unit">mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="addBtn">グラフに記録する</button>
+      <button type="button" class="ghost" id="resetBtn">新しい患者さん(全部消す)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>成長曲線グラフ</h2>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--od);border-radius:50%"></span>右眼</span>
+      <span><span class="swatch" style="background:var(--os)"></span>左眼</span>
+      <span><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--band)" stroke-width="2" stroke-dasharray="5 4"/></svg>日本人の平均(文科省調べ)</span>
+      <span><span class="swatch" style="background:var(--band);opacity:.3"></span>日本人の約7割が入る範囲</span>
+      <span><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--caution)" stroke-width="2"/></svg>近視の可能性(24mm〜)</span>
+      <span><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--warn)" stroke-width="2" stroke-dasharray="2 4"/></svg>強度近視のめやす(26mm)</span>
+    </div>
+    <div class="chartbox"><svg id="chart" viewBox="0 0 760 470" role="img" aria-label="学年ごとの眼軸長の折れ線グラフ"></svg></div>
+  </section>
+
+  <section class="card">
+    <h2>進行の判定(1年あたり 0.4mm 以上の伸びで「進行」)</h2>
+    <div class="judge">
+      <div class="jcard od"><div class="jhead"><span class="swatch" style="background:var(--od);border-radius:50%"></span>右眼</div><div id="judgeOD"></div></div>
+      <div class="jcard os"><div class="jhead"><span class="swatch" style="background:var(--os)"></span>左眼</div><div id="judgeOS"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>記録の一覧</h2>
+    <div id="tableBox"></div>
+  </section>
+
+  <p class="note">
+    ※ グレーの点線と帯は、文部科学省 令和5年度「児童生徒の近視実態調査」(小1〜中3、右眼)による日本人の学年別の平均眼軸長と、平均±1標準偏差(約7割のお子さんが入る範囲)です。近視のお子さんも含めた全体の分布です。高校生の調査データはないため、高1〜高3の部分は伸びがごく緩やかになる前提の推定値です。診断そのものではありません。<br>
+    ※ 眼軸長はアルゴス(光学式眼軸長測定装置)による測定値です。判定や治療方針は医師の診察にもとづきます。<br>
+    ※ 記録はこの端末のブラウザ内にのみ保存されます(外部には送信されません)。同じスマホ・同じブラウザで開けば次回も表示されます。機種変更・ブラウザの変更・閲覧データの削除で消えるため、大切な記録は診察時にお知らせください。共用の端末では「新しい患者さん」ボタンで消去できます。
+  </p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var GRADES = ["小1","小2","小3","小4","小5","小6","中1","中2","中3","高1","高2","高3"];
+  var N = GRADES.length;
+  // 文部科学省 令和5年度「児童生徒の近視実態調査」解析結果報告書 表5-3-1(右眼)の学年別・男女別 平均と標準偏差(小1〜中3)。
+  // 高1〜高3は調査データがないため、伸びがごく緩やかになる前提で推定した値(SDは中3の値を据え置き)。
+  var MEAN = {
+    M: [23.01,23.24,23.61,23.72,23.98,24.21,24.30,24.57,24.66, 24.72,24.76,24.78],
+    F: [22.30,22.72,22.99,23.22,23.49,23.70,23.86,24.11,24.17, 24.21,24.24,24.26]
+  };
+  var SD = {
+    M: [0.72,0.76,0.89,0.88,1.01,1.09,1.14,1.13,1.20, 1.20,1.20,1.20],
+    F: [0.63,0.75,0.85,0.85,0.99,1.00,1.07,1.18,1.21, 1.21,1.21,1.21]
+  };
+  var REAL_N = 9; // 小1〜中3が実測。それ以降(高1〜)は推定
+
+  var KEY = "axial-growth-v1";
+  var state = { sex:"M", grade:0, entries:{} }; // entries[gradeIdx] = {od, os}
+  try{
+    var saved = localStorage.getItem(KEY);
+    if(saved){ var s = JSON.parse(saved); if(s && s.entries){ state = s; } }
+  }catch(e){}
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function fmt(v){ return v.toFixed(1); }
+  function fmtD(v){ return (v>=0?"+":"−") + Math.abs(v).toFixed(2); }
+
+  // ---- 入力UI ----
+  var gradeGrid = document.getElementById("gradeGrid");
+  GRADES.forEach(function(g,i){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = g;
+    b.setAttribute("aria-pressed", String(i===state.grade));
+    b.addEventListener("click", function(){
+      state.grade = i; save();
+      gradeGrid.querySelectorAll("button").forEach(function(x,j){ x.setAttribute("aria-pressed", String(j===i)); });
+    });
+    gradeGrid.appendChild(b);
+  });
+
+  var sexSeg = document.getElementById("sexSeg");
+  sexSeg.querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.dataset.sex===state.sex));
+    b.addEventListener("click", function(){
+      state.sex = b.dataset.sex; save();
+      sexSeg.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+      render();
+    });
+  });
+
+  function fillSelect(sel, from, to, def){
+    for(var v=from; v<=to; v++){
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      if(v===def) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+  var odInt=document.getElementById("odInt"), odDec=document.getElementById("odDec");
+  var osInt=document.getElementById("osInt"), osDec=document.getElementById("osDec");
+  fillSelect(odInt,20,32,24); fillSelect(odDec,0,9,0);
+  fillSelect(osInt,20,32,24); fillSelect(osDec,0,9,0);
+
+  document.getElementById("addBtn").addEventListener("click", function(){
+    var od = Number(odInt.value) + Number(odDec.value)/10;
+    var os = Number(osInt.value) + Number(osDec.value)/10;
+    state.entries[state.grade] = { od: od, os: os };
+    save(); render();
+  });
+
+  // confirm() は埋め込み表示だとブロックされるため、2回押しで消す方式にする
+  var resetBtn = document.getElementById("resetBtn");
+  var RESET_LABEL = "新しい患者さん(全部消す)";
+  var resetTimer = null;
+  function disarmReset(){
+    if(resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+    resetBtn.textContent = RESET_LABEL;
+    resetBtn.classList.remove("armed");
+  }
+  resetBtn.addEventListener("click", function(){
+    if(resetTimer){
+      disarmReset();
+      state.entries = {}; save(); render();
+    }else{
+      resetBtn.textContent = "もう一度押すと全部消えます";
+      resetBtn.classList.add("armed");
+      resetTimer = setTimeout(disarmReset, 6000);
+    }
+  });
+
+  // ---- データ整形 ----
+  function sortedEntries(){
+    return Object.keys(state.entries).map(Number).sort(function(a,b){return a-b;})
+      .map(function(g){ return { g:g, od:state.entries[g].od, os:state.entries[g].os }; });
+  }
+  // 直近区間の年あたりの伸び
+  function lastRate(eye){
+    var rows = sortedEntries();
+    if(rows.length < 2) return null;
+    var a = rows[rows.length-2], b = rows[rows.length-1];
+    return { from:a.g, to:b.g, delta:b[eye]-a[eye], rate:(b[eye]-a[eye])/(b.g-a.g) };
+  }
+
+  // ---- グラフ描画 ----
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text){
+    var e = document.createElementNS(SVGNS, name);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function renderChart(){
+    var svg = document.getElementById("chart");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=760, H=470, L=48, R=14, T=34, B=40;
+    var rows = sortedEntries();
+
+    var mean = MEAN[state.sex], sd = SD[state.sex];
+    var lo = 99, hi = 0;
+    for(var k=0;k<N;k++){ lo=Math.min(lo,mean[k]-sd[k]); hi=Math.max(hi,mean[k]+sd[k]); }
+    rows.forEach(function(r){ lo=Math.min(lo,r.od,r.os); hi=Math.max(hi,r.od,r.os); });
+    hi = Math.max(hi, 26.2);
+    var yMin = Math.floor((lo-0.4)*2)/2, yMax = Math.ceil((hi+0.4)*2)/2;
+
+    function X(i){ return L + (W-L-R) * (i+0.5)/N; }
+    function Y(v){ return T + (H-T-B) * (yMax-v)/(yMax-yMin); }
+
+    var cInk2=css("--ink2"), cInk3=css("--ink3"), cLine=css("--line");
+    var cOD=css("--od"), cOS=css("--os"), cBand=css("--band"), cWarn=css("--warn"), cCard=css("--card");
+
+    // グリッドと目盛り
+    for(var v=Math.ceil(yMin*2)/2; v<=yMax+1e-9; v+=0.5){
+      var major = Math.abs(v-Math.round(v))<1e-9;
+      svg.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:cLine,"stroke-width":major?1:0.5,opacity:major?1:0.55}));
+      if(major) svg.appendChild(el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:cInk3},v.toFixed(0)));
+    }
+    svg.appendChild(el("text",{x:L-8,y:16,"text-anchor":"end","font-size":11,fill:cInk2},"mm"));
+    for(var i=0;i<N;i++){
+      svg.appendChild(el("text",{x:X(i),y:H-B+20,"text-anchor":"middle","font-size":12,fill:cInk2},GRADES[i]));
+    }
+
+    // 24mm以上は「近視の可能性」ゾーン(うすい色 + ライン)
+    var cCaution = css("--caution");
+    if(24 > yMin && 24 < yMax){
+      svg.appendChild(el("rect",{x:L,y:T,width:W-L-R,height:Y(24)-T,fill:cWarn,opacity:0.05}));
+      svg.appendChild(el("line",{x1:L,y1:Y(24),x2:W-R,y2:Y(24),stroke:cCaution,"stroke-width":1.6}));
+      svg.appendChild(el("text",{x:L+4,y:Y(24)-5,"font-size":11,fill:cCaution},"近視の可能性(24mm〜)"));
+    }
+
+    // Catmull-Rom補間で滑らかな曲線セグメント("C…"の配列)を作る
+    function smoothSegs(pts){
+      var segs = [];
+      for(var i=0;i<pts.length-1;i++){
+        var p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+        segs.push("C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+" "+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+","
+                     +(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+" "+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+","
+                     +p2[0].toFixed(1)+" "+p2[1].toFixed(1));
+      }
+      return segs;
+    }
+    function pt(v,i){ return [X(i), Y(v)]; }
+    function M0(p){ return "M"+p[0].toFixed(1)+" "+p[1].toFixed(1); }
+
+    // 日本人の分布帯(平均±1SD: 約7割のお子さんが入る範囲)
+    var upPts = mean.map(function(v,i){ return pt(v+sd[i],i); });
+    var loPts = mean.map(function(v,i){ return pt(v-sd[i],i); });
+    var loRev = loPts.slice().reverse();
+    var bandPath = M0(upPts[0]) + smoothSegs(upPts).join("")
+                 + "L" + loRev[0][0].toFixed(1) + " " + loRev[0][1].toFixed(1)
+                 + smoothSegs(loRev).join("") + "Z";
+    svg.appendChild(el("path",{d:bandPath,fill:cBand,opacity:0.14}));
+
+    // 日本人の平均曲線(文科省調べ。中3までが実測、高1〜高3は推定)
+    var mPts = mean.map(pt);
+    var mSegs = smoothSegs(mPts);
+    svg.appendChild(el("path",{d:M0(mPts[0])+mSegs.slice(0,REAL_N-1).join(""),fill:"none",stroke:cBand,"stroke-width":1.8,"stroke-dasharray":"5 4"}));
+    svg.appendChild(el("path",{d:M0(mPts[REAL_N-1])+mSegs.slice(REAL_N-1).join(""),fill:"none",stroke:cBand,"stroke-width":1.8,"stroke-dasharray":"2 5",opacity:0.85}));
+    svg.appendChild(el("text",{x:(X(REAL_N)+X(N-1))/2,y:Y(mean[N-2]-sd[N-2])+16,"text-anchor":"middle","font-size":10.5,fill:cInk3},"高1〜高3は推定"));
+
+    // 26mm ライン
+    if(26 > yMin && 26 < yMax){
+      svg.appendChild(el("line",{x1:L,y1:Y(26),x2:W-R,y2:Y(26),stroke:cWarn,"stroke-width":1.6,"stroke-dasharray":"2 4"}));
+      svg.appendChild(el("text",{x:W-R,y:Y(26)-5,"text-anchor":"end","font-size":11,fill:cWarn},"強度近視のめやす 26mm"));
+    }
+
+    // 折れ線(数値ラベルは、左右で高い方の眼を点の上・低い方を点の下に置いて重なりを避ける)
+    function series(eye, color, shape){
+      if(rows.length===0) return;
+      var p = rows.map(function(r){ return X(r.g)+","+Y(r[eye]); }).join(" ");
+      if(rows.length>1) svg.appendChild(el("polyline",{points:p,fill:"none",stroke:color,"stroke-width":2.2}));
+      rows.forEach(function(r){
+        var x=X(r.g), y=Y(r[eye]);
+        var other = (eye==="od") ? r.os : r.od;
+        var above = (eye==="od") ? (r.od >= other) : (r.os > other);
+        var labelDy = above ? -20 : 32;
+        var g = el("g",{});
+        if(shape==="circle"){
+          g.appendChild(el("circle",{cx:x,cy:y,r:6.5,fill:color,stroke:cCard,"stroke-width":2}));
+        }else{
+          g.appendChild(el("rect",{x:x-5.5,y:y-5.5,width:11,height:11,rx:2,fill:color,stroke:cCard,"stroke-width":2}));
+        }
+        var t = el("title",{});
+        t.textContent = GRADES[r.g]+" "+(eye==="od"?"右眼":"左眼")+" "+fmt(r[eye])+"mm";
+        g.appendChild(t);
+        svg.appendChild(g);
+        svg.appendChild(el("text",{x:x,y:y+labelDy,"text-anchor":"middle","font-size":11.5,"font-weight":"700",fill:color,stroke:cCard,"stroke-width":3,"paint-order":"stroke"},fmt(r[eye])));
+      });
+    }
+    series("od", cOD, "circle");
+    series("os", cOS, "square");
+  }
+
+  // ---- 判定 ----
+  function renderJudge(){
+    ["od","os"].forEach(function(eye){
+      var box = document.getElementById(eye==="od"?"judgeOD":"judgeOS");
+      var rows = sortedEntries();
+      if(rows.length===0){ box.innerHTML = '<div class="detail">まだ記録がありません。</div>'; return; }
+      var last = rows[rows.length-1];
+      var html = '<div class="detail">最新('+GRADES[last.g]+'):<span class="num"> '+fmt(last[eye])+' mm</span></div>';
+      var r = lastRate(eye);
+      if(!r){
+        html += '<div class="detail">進行の判定には、学年のちがう記録が2つ以上必要です。</div>';
+      }else{
+        html += '<div class="detail">'+GRADES[r.from]+' → '+GRADES[r.to]+':<span class="num"> '+fmtD(r.delta)+' mm</span>(1年あたり<span class="num"> '+fmtD(r.rate)+' mm</span>)</div>';
+        if(r.rate >= 0.4){
+          html += '<span class="badge warn">進行しています(年0.4mm以上)</span>';
+        }else{
+          html += '<span class="badge good">進行はゆるやかです(基準内)</span>';
+        }
+      }
+      box.innerHTML = html;
+    });
+  }
+
+  // ---- 一覧表 ----
+  function renderTable(){
+    var box = document.getElementById("tableBox");
+    var rows = sortedEntries();
+    if(rows.length===0){ box.innerHTML = '<div class="empty">記録するとここに一覧が表示されます。</div>'; return; }
+    var h = '<table><thead><tr><th>学年</th><th>右眼 (mm)</th><th>前回比/年</th><th>左眼 (mm)</th><th>前回比/年</th><th></th></tr></thead><tbody>';
+    rows.forEach(function(r,idx){
+      function rateCell(eye){
+        if(idx===0) return '<td>—</td>';
+        var prev = rows[idx-1];
+        var rate = (r[eye]-prev[eye])/(r.g-prev.g);
+        var cls = rate>=0.4 ? ' class="up"' : '';
+        return '<td><span'+cls+'>'+fmtD(rate)+'</span></td>';
+      }
+      h += '<tr><td>'+GRADES[r.g]+'</td><td>'+fmt(r.od)+'</td>'+rateCell("od")+'<td>'+fmt(r.os)+'</td>'+rateCell("os")+
+           '<td><button type="button" data-del="'+r.g+'">削除</button></td></tr>';
+    });
+    h += '</tbody></table>';
+    box.innerHTML = h;
+    box.querySelectorAll("button[data-del]").forEach(function(b){
+      b.addEventListener("click", function(){
+        delete state.entries[b.dataset.del]; save(); render();
+      });
+    });
+  }
+
+  function render(){ renderChart(); renderJudge(); renderTable(); }
+  render();
+})();
+</script>
